@@ -1,0 +1,29 @@
+# Walkthrough - Implemented Dark/Light Mode
+
+I have successfully added a Dark/Light mode toggle to your application.
+
+## Changes
+
+### 1. New Dependencies
+- Installed `next-themes` to handle theme switching and hydration.
+
+### 2. Global Styles ([app/globals.css](file:///d:/nextJS/my-next-app/app/globals.css))
+- Updated to use the **Class Strategy** for dark mode (`.dark` class).
+- Added Tailwind v4's `@custom-variant dark (&:where(.dark, .dark *));` to properly apply `dark:` utilities.
+- Defined CSS variables for foreground and background colors that switch based on the theme.
+
+### 3. New Components
+- **[app/ui/providers.tsx](file:///d:/nextJS/my-next-app/app/ui/providers.tsx)**: Wraps the app in `<ThemeProvider>`.
+- **[app/ui/theme-toggle.tsx](file:///d:/nextJS/my-next-app/app/ui/theme-toggle.tsx)**: A simple button component that allows users to toggle between Light and Dark mode.
+
+### 4. Layout Integration ([app/layout.tsx](file:///d:/nextJS/my-next-app/app/layout.tsx))
+- Wrapped the application body in `<Providers>`.
+- Added `<ThemeToggle />` so the button appears on every page (top right).
+- Added `suppressHydrationWarning` to the `<html>` tag to prevent React hydration mismatches (required by `next-themes`).
+
+## Customization
+You can customize the colors in [app/globals.css](file:///d:/nextJS/my-next-app/app/globals.css). By default:
+- **Light**: White background, Dark text.
+- **Dark**: Black background, Light text.
+
+The button is positioned at the top-right of the screen (`position: fixed`). You can move it or style it differently in [app/ui/theme-toggle.tsx](file:///d:/nextJS/my-next-app/app/ui/theme-toggle.tsx).
